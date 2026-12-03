@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spring Boot User Management Guide</title>
+  <style>
+    :root { color-scheme: light; --navy:#173b67; --blue:#2f6fb0; --bg:#f4f7fb; --ink:#1e293b; }
+    body { margin:0; font:16px/1.6 Arial, sans-serif; color:var(--ink); background:var(--bg); }
+    header { padding:34px 20px; background:linear-gradient(120deg,var(--navy),var(--blue)); color:white; }
+    main { max-width:960px; margin:24px auto; padding:0 16px 40px; }
+    section { background:white; margin:16px 0; padding:22px; border-radius:12px; box-shadow:0 3px 14px #102a4310; }
+    h1,h2 { line-height:1.25; } h2 { color:var(--navy); }
+    code, pre { background:#eef3f8; border-radius:5px; }
+    code { padding:2px 5px; } pre { padding:14px; overflow:auto; }
+    .tag { display:inline-block; padding:3px 9px; background:#e2edff; color:#174a84; border-radius:99px; margin:3px; }
+    table { border-collapse:collapse; width:100%; } th,td { text-align:left; padding:10px; border-bottom:1px solid #e2e8f0; }
+    a { color:#1767a8; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Spring Boot User Management Application</h1>
+  <p>Java FSD Exercise 01 · REST API · MongoDB</p>
+  <span class="tag">Java 21</span><span class="tag">Spring Boot 3.5</span><span class="tag">MongoDB</span><span class="tag">Maven</span>
+</header>
+<main>
+  <section>
+    <h2>1. Project overview</h2>
+    <p>This application provides REST endpoints to create, list, view, update, and delete users. User records are stored in MongoDB. Email addresses are normalized to lowercase and must be unique.</p>
+  </section>
+  <section>
+    <h2>2. Requirements</h2>
+    <ul>
+      <li>JDK 21</li><li>MongoDB Community Server running locally, or a MongoDB Atlas connection URI</li>
+      <li>Apache Maven, or use the Maven wrapper if one is added later</li><li>VS Code with Java extensions or another Java IDE</li>
+    </ul>
+  </section>
+  <section>
+    <h2>3. Configure MongoDB</h2>
+    <p>The default connection is <code>mongodb://localhost:27017/user_management</code>. Start MongoDB locally before starting the application.</p>
+    <p>To use Atlas or another database, set the environment variable <code>MONGODB_URI</code> to your connection URI. Do not commit passwords or secrets to GitHub.</p>
+  </section>
+  <section>
+    <h2>4. Run the application</h2>
+    <pre>cd 01-Spring-Boot-User-Management
+mvn spring-boot:run</pre>
+    <p>Base API URL: <code>http://localhost:8080/api/users</code></p>
+  </section>
+  <section>
+    <h2>5. API endpoints</h2>
+    <table>
+      <thead><tr><th>Method</th><th>Path</th><th>Purpose</th><th>Success status</th></tr></thead>
+      <tbody>
+        <tr><td>POST</td><td><code>/api/users</code></td><td>Create a user</td><td>201 Created</td></tr>
+        <tr><td>GET</td><td><code>/api/users</code></td><td>List all users</td><td>200 OK</td></tr>
+        <tr><td>GET</td><td><code>/api/users/{id}</code></td><td>Get one user</td><td>200 OK</td></tr>
+        <tr><td>PUT</td><td><code>/api/users/{id}</code></td><td>Update a user</td><td>200 OK</td></tr>
+        <tr><td>DELETE</td><td><code>/api/users/{id}</code></td><td>Delete a user</td><td>204 No Content</td></tr>
+      </tbody>
+    </table>
+  </section>
+  <section>
+    <h2>6. Example request</h2>
+    <pre>POST /api/users
+Content-Type: application/json
+
+{
+  "name": "Sai Sravan",
+  "email": "sravan@example.com",
+  "phone": "9876543210"
+}</pre>
+    <p>Use the returned <code>id</code> in GET, PUT, and DELETE requests.</p>
+  </section>
+  <section>
+    <h2>7. Validation and error responses</h2>
+    <ul>
+      <li>Name and email are required; email must have a valid format.</li>
+      <li>Duplicate email returns <code>409 Conflict</code>.</li>
+      <li>Missing user returns <code>404 Not Found</code>.</li>
+      <li>Invalid input returns <code>400 Bad Request</code> with validation details.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>8. Run tests</h2>
+    <pre>mvn test</pre>
+    <p>Unit tests cover user creation, duplicate-email rejection, missing users, and deletion. They use mocked repository calls and do not require a running MongoDB server.</p>
+  </section>
+  <section>
+    <h2>9. Database collection</h2>
+    <p>MongoDB collection: <code>users</code></p>
+    <pre>{
+  "_id": "generated MongoDB identifier",
+  "name": "Sai Sravan",
+  "email": "sravan@example.com",
+  "phone": "9876543210"
+}</pre>
+    <p>The application enables automatic index creation and marks email as a unique index.</p>
+  </section>
+  <section>
+    <h2>10. Important note</h2>
+    <p>This is a starter educational implementation of user CRUD operations. It does not implement login, passwords, JWT, or role-based authorization because those requirements are not stated in the supplied Exercise 01 PDF.</p>
+  </section>
+</main>
+</body>
+</html>
